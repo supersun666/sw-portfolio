@@ -2121,6 +2121,11 @@ html[data-theme="dark"] .stack-bg {
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   animation: vcModalFadeIn 0.3s ease;
+  overflow: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 @keyframes vcModalFadeIn {
@@ -2136,9 +2141,6 @@ html[data-theme="dark"] .stack-bg {
   border-radius: 12px;
   background:
     linear-gradient(145deg, rgba(45, 45, 45, 0.98) 0%, rgba(35, 35, 35, 0.98) 100%);
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 246, 229, 0.05);
   animation: vcModalSlideIn 0.35s ease;
 }
 
@@ -2258,13 +2260,9 @@ html[data-theme="dark"] .stack-bg {
   border-bottom: none;
   color: rgba(255, 246, 229, 0.9);
   text-decoration: none;
-  transition: opacity 0.2s ease;
   font-family: var(--sans);
   font-size: var(--text-base);
-}
-
-.vc-modal-contact-section .vc-modal-item:hover {
-  opacity: 0.7;
+  cursor: default;
 }
 
 .vc-modal-contact-section .vc-modal-item svg {
