@@ -1,0 +1,396 @@
+/**
+ * Design Tokens - CSS 变量系统
+ * 包含颜色、排版、间距、动画等所有设计规范
+ */
+
+:root {
+  /* ──────────────────────────────────────────────────────────── */
+  /* 颜色系统 (Color System) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 基础调色板 - 纸质/墨水色 */
+  --paper: rgba(255, 246, 229, 1);              /* 背景主色 */
+  --paper-deep: rgba(203, 181, 141, 1);         /* 背景辅色 */
+  --ink: rgba(33, 25, 20, 1);                /* 文字主色 */
+  --ink-soft: rgba(33, 25, 20, 0.8);         /* 文字辅色：80%透明度 */
+
+  /* 透明效果色 */
+  --hairline: rgba(33, 25, 20, 0.3);         /* 描边：30%透明度 */
+  --rule: rgba(33, 25, 20, 0.15);             /* 分割线：15%透明度 */
+
+  /* 背景渐变 */
+  --gradient-card-face: linear-gradient(145deg, rgba(255, 250, 238, 0.96), rgba(234, 215, 180, 0.88));
+  --gradient-card-face-top: linear-gradient(145deg, rgba(245, 235, 210, 0.92), rgba(210, 190, 155, 0.84));
+  --gradient-project-cover: radial-gradient(circle at 35% 22%, rgba(255, 250, 238, 0.46), transparent 16rem), linear-gradient(145deg, rgba(255, 250, 238, 0.28), rgba(128, 85, 45, 0.08));
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 排版系统 (Typography) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 字体族 */
+  --font-serif: "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  --font-elegant: "IM Fell English", "Times New Roman", serif;
+  --font-sans: Inter, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+  /* 标题字号 */
+  --font-size-h1: clamp(2.8rem, 6.5vw, 6.4rem);
+  --font-size-h2: clamp(2.4rem, 6.5vw, 6.2rem);
+  --font-size-h3: clamp(1.7rem, 3vw, 3.1rem);
+  --font-size-h3-small: clamp(1.5rem, 2.4vw, 2.4rem);
+  --font-size-project-h3: clamp(1.7rem, 8vw, 2.45rem);
+
+  /* 正文字号 */
+  --font-size-body: clamp(1.04rem, 1.45vw, 1.22rem);
+  --font-size-project-desc: clamp(0.95rem, 1.3vw, 1.1rem);
+  --font-size-contact: clamp(1.05rem, 2vw, 1.55rem);
+
+  /* 标签字号 */
+  --font-size-eyebrow: 0.75rem;
+  --font-size-case-id: 0.72rem;
+  --font-size-meta: 0.68rem;
+  --font-size-vc-label: 0.72rem;
+  --font-size-hint: 0.8rem;
+
+  /* 导航字号 */
+  --font-size-brand: 1.15rem;
+  --font-size-nav-link: 0.8rem;
+
+  /* 行高 */
+  --line-height-tight: 1;
+  --line-height-heading: 1.15;
+  --line-height-body: 1.92;
+  --line-height-project: 1.8;
+
+  /* 字重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --font-weight-black: 900;
+
+  /* 字距 */
+  --letter-spacing-none: 0;
+  --letter-spacing-brand: 0.03em;
+  --letter-spacing-nav: 0.1em;
+  --letter-spacing-label: 0.14em;
+  --letter-spacing-hint: 0.16em;
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 间距系统 (Spacing) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 微观间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 18px;
+  --spacing-xxl: 22px;
+
+  /* 中观间距 */
+  --spacing-section: clamp(84px, 13vw, 156px);
+  --spacing-section-small: clamp(46px, 7vw, 80px);
+  --spacing-section-heading: clamp(42px, 7vw, 84px);
+
+  /* 响应式间距 */
+  --spacing-container-padding: clamp(18px, 4vw, 58px);
+  --spacing-content-gap: clamp(34px, 6vw, 86px);
+  --spacing-project-gap: clamp(10px, 1.4vw, 18px);
+
+  /* 特殊间距 */
+  --header-height: 74px;
+  --hero-top-padding: 96px;
+  --hero-bottom-padding: 80px;
+  --page-width: min(1200px, calc(100vw - 44px));
+  --page-width-tablet: min(1200px, calc(100vw - clamp(18px, 4vw, 58px) * 2));  /* 平板端与导航栏对齐 */
+  --max-width: 1200px;
+
+  /* 卡片内间距 */
+  --card-padding: 20px;
+  --cube-face-padding: 28px 30px;
+  --cube-small-padding: 18px;
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 立方体系统 (3D Cube) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 桌面端 */
+  --cube-size-desktop: min(340px, 100%);
+  --cube-depth-desktop: calc(min(340px, 100vw - 80px) / 2);
+  --cube-perspective: 900px;
+  --cube-perspective-origin: 50% 42%;
+  --cube-gap: 22px;
+
+  /* 平板端 */
+  --cube-size-tablet: min(280px, 100%);
+  --cube-depth-tablet: calc(min(280px, 100vw - 80px) / 2);
+
+  /* 移动端 */
+  --cube-size-mobile: min(200px, 55vw);
+  --cube-depth-mobile: calc(min(200px, 55vw) / 2);
+  --cube-perspective-mobile: 800px;
+  --cube-margin-top-mobile: -60px;
+  --cube-margin-bottom-mobile: 20px;
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 项目卡片系统 (Project Card) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --project-card-height: clamp(400px, 50vh, 560px);
+  --project-card-height-mobile: clamp(432px, 84vw, 576px);
+  --project-card-padding: 20px 20px 20px;
+  --project-card-border: 1px solid var(--rule);
+  --project-card-border-radius: 9999px 9999px 0 0;
+
+  --project-cover-height: 55%;
+  --project-cover-margin-bottom: 18px;
+  --project-cover-filter: sepia(0.1) saturate(0.9);
+
+  --project-card-hover-shadow: 0 18px 48px rgba(48, 31, 18, 0.12);
+  --project-card-hover-transform: translateY(-5px) rotate(-1.5deg);
+  --project-cover-hover-scale: scale(1.04);
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 导航栏系统 (Header) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --header-padding: 17px clamp(18px, 4vw, 58px);
+  --header-background-initial: transparent;
+  --header-background-scrolled: var(--paper);
+  --header-background-video: transparent;
+
+  /* 汉堡菜单 */
+  --hamburger-size: 36px;
+  --hamburger-padding: 4px;
+  --hamburger-gap: 5px;
+  --hamburger-line-height: 1.5px;
+
+  /* 导航链接间距 */
+  --nav-gap: clamp(14px, 3vw, 34px);
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 视频滚动系统 (Scroll Video) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --scroll-video-height: 500vh;
+  --scroll-video-background: rgba(0, 0, 0, 1);
+  --scroll-video-border-radius: 20px 20px 0 0;
+
+  --scroll-video-sticky-top: 60px;
+  --scroll-video-sticky-height: calc(100vh - 60px);
+  --scroll-video-sticky-top-pinned: 0;
+  --scroll-video-sticky-height-pinned: 100vh;
+
+  /* 滚动提示 */
+  --scroll-hint-bottom: 36px;
+  --scroll-hint-font-size: 0.8rem;
+  --scroll-hint-letter-spacing: 0.16em;
+  --scroll-hint-color: var(--paper);
+  --scroll-hint-icon-size: 24px;
+  --scroll-hint-animation-duration: 1.5s;
+
+  /* 联系卡片 */
+  --video-contact-padding: 300px 24px 40px;
+  --video-contact-gap: 0;
+
+  /* 联系卡片组 */
+  --video-contact-cards-columns: 3;
+  --video-contact-cards-gap: clamp(12px, 2vw, 24px);
+  --video-contact-cards-width: min(960px, calc(100vw - 48px));
+
+  /* 单个联系卡片 */
+  --video-contact-card-padding: clamp(24px, 4vh, 40px) 20px;
+  --video-contact-card-gap: 10px;
+  --video-contact-card-border: 1px solid var(--rule);
+  --video-contact-card-background: rgba(255, 246, 229, 0.08);
+  --video-contact-card-backdrop-filter: blur(8px);
+  --video-contact-card-hover-background: rgba(255, 246, 229, 0.16);
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 动画系统 (Animation) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 持续时间 */
+  --animation-fast: 180ms;
+  --animation-medium: 260ms;
+  --animation-slow: 320ms;
+  --animation-slower: 520ms;
+  --animation-slowest: 0.6s;
+
+  /* 缓动函数 */
+  --easing-linear: linear;
+  --easing-ease-in: ease-in;
+  --easing-ease-out: ease-out;
+  --easing-ease-in-out: ease-in-out;
+
+  /* 特殊动画 */
+  --mouse-scroll-duration: 1.5s;
+  --mouse-scroll-easing: ease-in-out;
+  --mouse-scroll-distance: 2px;
+
+  /* 滚动触发动画 */
+  --reveal-duration: 520ms;
+  --reveal-easing: ease;
+  --reveal-offset: 18px;
+
+  /* 履历条目动画 */
+  --exp-item-duration: 0.6s;
+  --exp-item-easing: ease;
+  --exp-item-offset: 32px;
+
+  /* 卡片堆叠动画 */
+  --card-stack-transition-duration: 0.3s;
+  --card-stack-easing: ease;
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 响应式断点 (Breakpoints) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  /* 注：在 @media 查询中使用，例如 @media (max-width: 1000px) */
+  --breakpoint-desktop: 1000px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-mobile: 620px;  /* 统一移动端断点 */
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 阴影系统 (Shadows) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --shadow-project-cover: 0 24px 80px rgba(48, 31, 18, 0.2);
+  --shadow-case-cover: 0 24px 80px rgba(48, 31, 18, 0.18);
+  --shadow-project-card-hover: 0 18px 48px rgba(48, 31, 18, 0.12);
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* 背景图像 (Backgrounds) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --background-grid: linear-gradient(rgba(70, 45, 26, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 45, 26, 0.02) 1px, transparent 1px);
+  --background-grid-size: 72px 72px;
+  --background-grid-opacity: 0.45;
+  --background-main: url("assets/bg.png");
+  --background-mobile: url("assets/bgm.png");
+
+  /* ──────────────────────────────────────────────────────────── */
+  /* Z-Index 层级系统 (Z-Index) */
+  /* ──────────────────────────────────────────────────────────── */
+  
+  --z-background-grid: -1;
+  --z-stack-background: 0;
+  --z-stack-main: 1;
+  --z-card-default: 1;
+  --z-header: 10;
+  --z-nav-menu: 9;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* 暗色模式 (Dark Mode) - 系统偏好 */
+/* ══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 颜色系统 - 暗色模式 */
+    --paper: rgba(43, 41, 39, 1);              /* 背景主色：深灰 */
+    --paper-deep: rgba(45, 45, 45, 1);         /* 背景辅色：更深灰 */
+    --ink: rgba(255, 246, 229, 1);                /* 文字主色 */
+    --ink-soft: rgba(255, 246, 229, 0.8);           /* 文字辅色：80%透明度 */
+
+    /* 透明效果色 - 暗色 */
+    --hairline: rgba(255, 246, 229, 0.3);         /* 描边：30%透明度 */
+    --rule: rgba(255, 246, 229, 0.15);             /* 分割线：15%透明度 */
+
+    /* 背景渐变 - 暗色 */
+    --gradient-card-face: linear-gradient(145deg, rgba(45, 45, 45, 0.96), rgba(35, 35, 35, 0.88));
+    --gradient-card-face-top: linear-gradient(145deg, rgba(50, 50, 50, 0.92), rgba(40, 40, 40, 0.84));
+    --gradient-project-cover: radial-gradient(circle at 35% 22%, rgba(60, 60, 60, 0.46), transparent 16rem), linear-gradient(145deg, rgba(45, 45, 45, 0.28), rgba(80, 80, 80, 0.08));
+
+    /* 项目卡片样式 - 暗色 */
+    --project-card-hover-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);      /* 暗色阴影更深 */
+
+    /* 阴影系统 - 暗色 */
+    --shadow-project-cover: 0 24px 80px rgba(0, 0, 0, 0.4);
+    --shadow-case-cover: 0 24px 80px rgba(0, 0, 0, 0.35);
+    --shadow-project-card-hover: 0 18px 48px rgba(0, 0, 0, 0.3);
+
+    /* 背景网格 - 暗色 */
+    --background-grid: linear-gradient(rgba(232, 232, 232, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 232, 232, 0.02) 1px, transparent 1px);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* 暗色模式 (Dark Mode) - 用户点击切换 */
+/* ══════════════════════════════════════════════════════════════════ */
+
+html[data-theme="dark"] {
+  /* 颜色系统 - 暗色模式 */
+  --paper: rgba(43, 41, 39, 1);              /* 背景主色：深灰 */
+  --paper-deep: rgba(45, 45, 45, 1);         /* 背景辅色：更深灰 */
+  --ink: rgba(255, 246, 229, 1);                /* 文字主色 */
+  --ink-soft: rgba(255, 246, 229, 0.8);           /* 文字辅色：80%透明度 */
+
+  /* 透明效果色 - 暗色 */
+  --hairline: rgba(255, 246, 229, 0.3);         /* 描边：30%透明度 */
+  --rule: rgba(255, 246, 229, 0.15);             /* 分割线：15%透明度 */
+
+  /* 背景渐变 - 暗色 */
+  --gradient-card-face: linear-gradient(145deg, rgba(45, 45, 45, 0.96), rgba(35, 35, 35, 0.88));
+  --gradient-card-face-top: linear-gradient(145deg, rgba(50, 50, 50, 0.92), rgba(40, 40, 40, 0.84));
+  --gradient-project-cover: radial-gradient(circle at 35% 22%, rgba(60, 60, 60, 0.46), transparent 16rem), linear-gradient(145deg, rgba(45, 45, 45, 0.28), rgba(80, 80, 80, 0.08));
+
+  /* 项目卡片样式 - 暗色 */
+  --project-card-hover-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);      /* 暗色阴影更深 */
+
+  /* 阴影系统 - 暗色 */
+  --shadow-project-cover: 0 24px 80px rgba(0, 0, 0, 0.4);
+  --shadow-case-cover: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --shadow-project-card-hover: 0 18px 48px rgba(0, 0, 0, 0.3);
+
+  /* 背景网格 - 暗色 */
+  --background-grid: linear-gradient(rgba(232, 232, 232, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 232, 232, 0.02) 1px, transparent 1px);
+
+  color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* 亮色模式显式声明 */
+/* ══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* 保持现有亮色 token 不变 */
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* 使用示例 */
+/* ══════════════════════════════════════════════════════════════════ */
+
+/*
+  在 CSS 中使用 Design Tokens：
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  h1 {
+    font-size: var(--font-size-h1);
+    font-family: var(--font-serif);
+    line-height: var(--line-height-body);
+  }
+
+  .card {
+    padding: var(--card-padding);
+    box-shadow: var(--shadow-project-card-hover);
+    transition: transform var(--animation-medium) var(--easing-ease-out);
+  }
+
+  @media (max-width: 620px) {
+    .cube-scene {
+      width: var(--cube-size-mobile);
+    }
+  }
+*/

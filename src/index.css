@@ -1,0 +1,164 @@
+/* ══════════════════════════════════════════════════════════════════ */
+/* 全局基础样式 (Global Base Styles) */
+/* ══════════════════════════════════════════════════════════════════ */
+
+/* ── 字体加载 ── */
+@font-face {
+  font-family: "FanWunMing";
+  src: url("/fonts/FanWunMing-B.woff2") format("woff2"),
+       url("/fonts/FanWunMing-B.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FanWunMing";
+  src: url("/fonts/FanWunMing-M.woff2") format("woff2"),
+       url("/fonts/FanWunMing-M.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TheNightWatch";
+  src: url("/fonts/TheNightWatch.woff2") format("woff2"),
+       url("/fonts/TheNightWatch.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ChironSungHK";
+  src: url("/fonts/ChironSungHK-R.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── 基础重置 ── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  /* overflow-x: clip 不会破坏子元素的 position:sticky（overflow:hidden 会） */
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+/* 背景网格 */
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(70, 45, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 45, 26, 0.02) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.45;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 86%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── 通用排版 ── */
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 0;
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: 0;
+}
+
+h2 {
+  max-width: 940px;
+  margin-bottom: 0;
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: 0;
+}
+
+h3 {
+  margin-bottom: 16px;
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+}
+
+/* ── 页面容器 ── */
+.page {
+  width: min(1200px, calc(100vw - clamp(18px, 4vw, 58px) * 2));
+  margin: 0 auto;
+}
+
+/* ── 滚动揭示动画 ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── View Transition：圆形扩散动画 ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ── 减少动画 ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
