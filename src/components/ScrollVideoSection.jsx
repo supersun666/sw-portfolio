@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import QRCode from './QRCode'
+import Signature from './Signature'
 
 export default function ScrollVideoSection() {
   const slotRef = useRef(null)
@@ -8,6 +10,7 @@ export default function ScrollVideoSection() {
   const contactRef = useRef(null)
   const videoCardRef = useRef(null)
   const replayRef = useRef(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   useEffect(() => {
     const slot = slotRef.current
@@ -290,6 +293,7 @@ export default function ScrollVideoSection() {
               <button
                 className="vc-trigger-btn"
                 aria-label="联系我"
+                onClick={() => setIsModalOpen(true)}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/>
@@ -319,6 +323,70 @@ export default function ScrollVideoSection() {
               </svg>
               <span>重新播放</span>
             </button>
+
+            {/* 联系弹窗 */}
+            {isModalOpen && (
+              <div className="vc-modal-backdrop" onClick={() => setIsModalOpen(false)}>
+                <div className="vc-modal" onClick={(e) => e.stopPropagation()}>
+                  <button className="vc-modal-close" onClick={() => setIsModalOpen(false)} aria-label="关闭">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                  <div className="vc-modal-content">
+                    <div className="vc-modal-signature">
+                      <Signature
+                        text="Thanks!"
+                        fontSize={16}
+                        color="rgba(255, 246, 229, 0.9)"
+                        inView={isModalOpen}
+                        once={false}
+                      />
+                    </div>
+                    <div className="vc-modal-body">
+                      <div className="vc-modal-left">
+                        <div className="vc-modal-qrcode">
+                          <div className="qr-code-placeholder" style={{
+                            width: '120px',
+                            height: '120px',
+                            background: 'rgba(255, 246, 229, 0.15)',
+                            borderRadius: '8px',
+                          }} />
+                        </div>
+                      </div>
+                      <div className="vc-modal-right">
+                        <div className="vc-modal-contact-section">
+                          <a className="vc-modal-item" href="tel:18600277202">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            <span className="vc-modal-value">18600277202</span>
+                          </a>
+                          <a className="vc-modal-item" href="mailto:w.supersun@gmail.com">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect width="20" height="16" x="2" y="4" rx="2" />
+                              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span className="vc-modal-value">w.supersun@gmail.com</span>
+                          </a>
+                          <div className="vc-modal-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M17.5 19c0-1.7-1.1-2.9-2.5-2.9H9A2.5 2.5 0 0 0 6.5 19c0 1.7 1.1 2.9 2.5 2.9h6c1.4 0 2.5-1.2 2.5-2.9z" />
+                              <path d="M9 19v-5.5c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5V19" />
+                              <path d="M12 6.5v-3" />
+                              <path d="M8 6.5h8" />
+                              <path d="M7 9.5h10" />
+                            </svg>
+                            <span className="vc-modal-value">186 0027 7202（扫码）</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

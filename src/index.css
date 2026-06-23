@@ -38,6 +38,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "LastoriaBoldRegular";
+  src: url("/fonts/LastoriaBoldRegular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── 基础重置 ── */
 * {
   box-sizing: border-box;
