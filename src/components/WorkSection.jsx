@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import CircularGallery from './CircularGallery'
 
 function getCurrentTheme() {
@@ -8,78 +9,84 @@ function getCurrentTheme() {
 const PROJECTS = [
   {
     id: '01',
+    slug: 'nova',
     type: 'Brand system',
     title: 'Nova Studio 视觉系统',
     year: '2026',
     img: '/assets/manuscript/brand-manuscript.png',
     alt: 'Nova Studio',
-    href: 'project-nova.html',
   },
   {
     id: '02',
+    slug: 'flowdesk',
     type: 'Product interface',
     title: 'FlowDesk 数据看板',
     year: '2025',
     img: '/assets/manuscript/interface-manuscript.png',
     alt: 'FlowDesk',
-    href: 'project-flowdesk.html',
   },
   {
     id: '03',
+    slug: 'orbit',
     type: 'Event identity',
     title: 'Orbit 2026 发布会',
     year: '2025',
     img: '/assets/manuscript/event-manuscript.png',
     alt: 'Orbit 2026',
-    href: 'project-orbit.html',
   },
   {
     id: '04',
+    slug: 'archive',
     type: 'Visual archive',
     title: '视觉实验档案',
     year: 'Ongoing',
     img: '/assets/manuscript/hero-manuscript.png',
     alt: '视觉实验档案',
-    href: 'project-archive.html',
   },
   {
     id: '05',
+    slug: 'editorial',
     type: 'Editorial web',
     title: 'Editorial Lab 网页视觉',
     year: '2024',
     img: '/assets/manuscript/classical-coding.png',
     alt: 'Editorial Lab',
-    href: 'project-editorial.html',
   },
   {
     id: '06',
+    slug: 'campaign',
     type: 'Campaign kit',
     title: 'Campaign Kit 活动套件',
     year: '2024',
     img: '/assets/manuscript/brand-manuscript.png',
     alt: 'Campaign Kit',
-    href: 'project-campaign.html',
   },
   {
     id: '07',
+    slug: 'system',
     type: 'Design system',
     title: '组件系统与规范',
     year: '2023',
     img: '/assets/manuscript/interface-manuscript.png',
     alt: 'Design System',
-    href: 'project-system.html',
   },
 ]
 
-// 将 PROJECTS 转成 CircularGallery 需要的格式
+// 将 PROJECTS 转成 CircularGallery 需要的格式（含 slug 用于点击跳转）
 const GALLERY_ITEMS = PROJECTS.map(p => ({
   image: p.img,
   text: p.title,
+  slug: p.slug,
 }))
 
 export default function WorkSection() {
+  const navigate = useNavigate()
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768)
   const [theme, setTheme] = useState(() => getCurrentTheme())
+
+  const handleItemClick = (item) => {
+    if (item.slug) navigate(`/project/${item.slug}`)
+  }
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)')
@@ -119,6 +126,7 @@ export default function WorkSection() {
             scrollSpeed={isMobile ? 2 : 1.4}
             font="500 18px sans-serif"
             fontUrl=""
+            onItemClick={handleItemClick}
           />
         </div>
       </section>

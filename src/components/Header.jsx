@@ -54,8 +54,8 @@ export default function Header() {
       const videoSlot = document.querySelector('.video-card-slot')
       if (!videoSlot) return
       const rect = videoSlot.getBoundingClientRect()
-      // 卡片顶部 <= 74px 且底部在视口内：吸顶中
-      const pinned = rect.top <= 74 && rect.bottom > 74
+      // 卡片顶部 <= 64px 且底部在视口内：吸顶中
+      const pinned = rect.top <= 64 && rect.bottom > 64
       if (pinned !== isVideoPinned) {
         isVideoPinned = pinned
         setIsVideo(pinned)

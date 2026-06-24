@@ -419,7 +419,8 @@ class App {
       borderRadius = 0,
       font = 'bold 30px Figtree',
       scrollSpeed = 2,
-      scrollEase = 0.05
+      scrollEase = 0.05,
+      onItemClick = null
     } = {}
   ) {
     document.documentElement.classList.remove('no-js');
@@ -427,6 +428,7 @@ class App {
     this.scrollSpeed = scrollSpeed;
     this.scroll = { ease: scrollEase, current: 0, target: 0, last: 0 };
     this.onCheckDebounce = debounce(this.onCheck, 200);
+    this.onItemClick = onItemClick;
     this.createRenderer();
     this.createCamera();
     this.createScene();
@@ -497,9 +499,15 @@ class App {
     });
   }
   onTouchDown(e) {
+    // 只有点击在 gallery 容器内才视为有效交互
+    const target = e.touches ? e.touches[0].target : e.target;
+    this.downInsideGallery = this.container.contains(target);
+    if (!this.downInsideGallery) return;
     this.isDown = true;
     this.scroll.position = this.scroll.current;
-    this.start = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    this.start = clientX;
+    this.startX = clientX; // 记录起始点，用于区分点击与拖拽
   }
   onTouchMove(e) {
     if (!this.isDown) return;
@@ -507,9 +515,24 @@ class App {
     const distance = (this.start - x) * (this.scrollSpeed * 0.025);
     this.scroll.target = this.scroll.position + distance;
   }
-  onTouchUp() {
+  onTouchUp(e) {
+    if (!this.isDown) return; // down 不在 gallery 内则忽略
     this.isDown = false;
     this.onCheck();
+    // 判断是否为轻点（位移 < 8px，且 down 发生在 gallery 容器内）
+    if (this.onItemClick && this.downInsideGallery && this.medias && this.medias.length) {
+      const endX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+      const moved = Math.abs(endX - (this.startX || 0));
+      if (moved < 8) {
+        const width = this.medias[0].width;
+        const itemCount = this.mediasImages.length / 2; // 原始数量（未复制前）
+        const rawIndex = Math.round(Math.abs(this.scroll.current) / width);
+        const index = ((rawIndex % itemCount) + itemCount) % itemCount;
+        const clicked = this.mediasImages[index];
+        if (clicked) this.onItemClick(clicked, index);
+      }
+    }
+    this.downInsideGallery = false;
   }
 onWheel(e) {
 // snap 动画进行中，忽略 wheel，防止触控板惯性乱翻卡片
@@ -621,9 +644,14 @@ export default function CircularGallery({
   font = 'bold 30px Figtree',
   fontUrl,
   scrollSpeed = 2,
-  scrollEase = 0.05
+  scrollEase = 0.05,
+  onItemClick
 }) {
   const containerRef = useRef(null);
+  // 用 ref 持有回调，避免每次函数引用变化重新创建 App
+  const onItemClickRef = useRef(onItemClick);
+  onItemClickRef.current = onItemClick;
+
   useEffect(() => {
     if (!containerRef.current) return;
     let app;
@@ -637,7 +665,8 @@ export default function CircularGallery({
         borderRadius,
         font: resolvedFont,
         scrollSpeed,
-        scrollEase
+        scrollEase,
+        onItemClick: (item, index) => onItemClickRef.current?.(item, index)
       });
     });
 
