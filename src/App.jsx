@@ -8,6 +8,16 @@ import ScrollVideoSection from './components/ScrollVideoSection'
 import ProjectDetail from './components/ProjectDetail'
 import { useCardStack } from './hooks/useCardStack'
 import { useSectionSnap } from './hooks/useSectionSnap'
+import { assetUrl } from './lib/assetUrl'
+
+const backgroundAssets = {
+  '--stack-bg-desktop': `url("${assetUrl('assets/bg.png')}")`,
+  '--stack-bg-desktop-dark': `url("${assetUrl('assets/bbg.png')}")`,
+  '--stack-bg-tablet': `url("${assetUrl('assets/bgp.png')}")`,
+  '--stack-bg-tablet-dark': `url("${assetUrl('assets/bbgp.png')}")`,
+  '--stack-bg-mobile': `url("${assetUrl('assets/bgm.png')}")`,
+  '--stack-bg-mobile-dark': `url("${assetUrl('assets/bbgm.png')}")`,
+}
 
 function HomePage() {
   useCardStack()
@@ -30,7 +40,7 @@ function HomePage() {
   return (
     <>
       <Header />
-      <div className="stack-bg" aria-hidden="true" />
+      <div className="stack-bg" style={backgroundAssets} aria-hidden="true" />
       <main id="top" className="stack-main">
         <HeroSection />
         <WorkSection />
@@ -43,7 +53,7 @@ function HomePage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/project/:id" element={<ProjectDetail />} />

@@ -1888,7 +1888,7 @@ display: inline !important;
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-image: url("assets/bg.png");
+  background-image: var(--stack-bg-desktop);
   background-size: cover;
   background-position: center;
   pointer-events: none;
@@ -1896,30 +1896,30 @@ display: inline !important;
 
 /* PC 端暗色模式使用 bbg.png（在媒体查询之前，保证 PC 暗黑优先级） */
 html[data-theme="dark"] .stack-bg {
-  background-image: url("assets/bbg.png");
+  background-image: var(--stack-bg-desktop-dark);
 }
 
 /* 平板端使用 bgp.png（优先级高于暗色模式） */
 @media (max-width: 1000px) and (min-width: 621px) {
   .stack-bg {
-    background-image: url("assets/bgp.png");
+    background-image: var(--stack-bg-tablet);
   }
   
   /* 平板端暗色模式下切换到深色背景 */
   html[data-theme="dark"] .stack-bg {
-    background-image: url("assets/bbgp.png");
+    background-image: var(--stack-bg-tablet-dark);
   }
 }
 
 /* 移动端使用 bgm.png（优先级高于暗色模式） */
 @media (max-width: 620px) {
   .stack-bg {
-    background-image: url("assets/bgm.png");
+    background-image: var(--stack-bg-mobile);
   }
 
   /* 移动端暗色模式下切换到深色背景 */
   html[data-theme="dark"] .stack-bg {
-    background-image: url("assets/bbgm.png");
+    background-image: var(--stack-bg-mobile-dark);
   }
 }
 

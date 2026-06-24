@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import CircularGallery from './CircularGallery'
+import { assetUrl } from '../lib/assetUrl'
 
 function getCurrentTheme() {
   return document.documentElement.getAttribute('data-theme') || 'light'
@@ -13,7 +14,7 @@ const PROJECTS = [
     type: 'Brand system',
     title: 'Nova Studio 视觉系统',
     year: '2026',
-    img: '/assets/manuscript/brand-manuscript.png',
+    img: assetUrl('assets/manuscript/brand-manuscript.png'),
     alt: 'Nova Studio',
   },
   {
@@ -22,7 +23,7 @@ const PROJECTS = [
     type: 'Product interface',
     title: 'FlowDesk 数据看板',
     year: '2025',
-    img: '/assets/manuscript/interface-manuscript.png',
+    img: assetUrl('assets/manuscript/interface-manuscript.png'),
     alt: 'FlowDesk',
   },
   {
@@ -31,7 +32,7 @@ const PROJECTS = [
     type: 'Event identity',
     title: 'Orbit 2026 发布会',
     year: '2025',
-    img: '/assets/manuscript/event-manuscript.png',
+    img: assetUrl('assets/manuscript/event-manuscript.png'),
     alt: 'Orbit 2026',
   },
   {
@@ -40,7 +41,7 @@ const PROJECTS = [
     type: 'Visual archive',
     title: '视觉实验档案',
     year: 'Ongoing',
-    img: '/assets/manuscript/hero-manuscript.png',
+    img: assetUrl('assets/manuscript/hero-manuscript.png'),
     alt: '视觉实验档案',
   },
   {
@@ -49,7 +50,7 @@ const PROJECTS = [
     type: 'Editorial web',
     title: 'Editorial Lab 网页视觉',
     year: '2024',
-    img: '/assets/manuscript/classical-coding.png',
+    img: assetUrl('assets/manuscript/classical-coding.png'),
     alt: 'Editorial Lab',
   },
   {
@@ -58,7 +59,7 @@ const PROJECTS = [
     type: 'Campaign kit',
     title: 'Campaign Kit 活动套件',
     year: '2024',
-    img: '/assets/manuscript/brand-manuscript.png',
+    img: assetUrl('assets/manuscript/brand-manuscript.png'),
     alt: 'Campaign Kit',
   },
   {
@@ -67,7 +68,7 @@ const PROJECTS = [
     type: 'Design system',
     title: '组件系统与规范',
     year: '2023',
-    img: '/assets/manuscript/interface-manuscript.png',
+    img: assetUrl('assets/manuscript/interface-manuscript.png'),
     alt: 'Design System',
   },
 ]
@@ -92,7 +93,6 @@ export default function WorkSection() {
     const mq = window.matchMedia('(max-width: 767px)')
     const handler = (e) => setIsMobile(e.matches)
     mq.addEventListener('change', handler)
-    setIsMobile(mq.matches)
     return () => mq.removeEventListener('change', handler)
   }, [])
 

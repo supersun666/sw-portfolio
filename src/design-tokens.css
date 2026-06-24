@@ -266,8 +266,8 @@
   --background-grid: linear-gradient(rgba(70, 45, 26, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 45, 26, 0.02) 1px, transparent 1px);
   --background-grid-size: 72px 72px;
   --background-grid-opacity: 0.45;
-  --background-main: url("assets/bg.png");
-  --background-mobile: url("assets/bgm.png");
+  --background-main: var(--stack-bg-desktop);
+  --background-mobile: var(--stack-bg-mobile);
 
   /* ──────────────────────────────────────────────────────────── */
   /* Z-Index 层级系统 (Z-Index) */

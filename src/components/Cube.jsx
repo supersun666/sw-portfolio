@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { assetUrl } from '../lib/assetUrl'
 
 const FACES = [
   { rx: 0,   ry: 0,    label: 'Brand · Visual Systems' },
@@ -30,7 +31,6 @@ export default function Cube() {
     let dragging = false
     let dragStartX = 0, dragStartY = 0
     let dragBaseX = 0, dragBaseY = 0
-    let dragMoved = false
     let rafId = null
 
     function goToFace(index) {
@@ -69,7 +69,6 @@ export default function Cube() {
 
     const onPointerDown = (e) => {
       dragging = true
-      dragMoved = false
       dragStartX = e.clientX
       dragStartY = e.clientY
       dragBaseX = angleX
@@ -84,7 +83,6 @@ export default function Cube() {
       if (!dragging) return
       const dx = e.clientX - dragStartX
       const dy = e.clientY - dragStartY
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true
       targetY = dragBaseY + dx * 0.5
       targetX = Math.max(-85, Math.min(85, dragBaseX - dy * 0.5))
       angleX = targetX
@@ -186,22 +184,22 @@ export default function Cube() {
       <div className="cube-scene" ref={sceneRef}>
         <div className="cube" ref={cubeRef}>
           <div className="cube-face cube-face--front cube-face--photo">
-            <img src="/assets/mona-crew.png" alt="Mona Crew" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/mona-crew.png')} alt="Mona Crew" className="cube-photo" draggable="false" />
           </div>
           <div className="cube-face cube-face--back cube-face--photo">
-            <img src="/assets/creation-of-adam.png" alt="Creation of Adam" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/creation-of-adam.png')} alt="Creation of Adam" className="cube-photo" draggable="false" />
           </div>
           <div className="cube-face cube-face--right cube-face--photo">
-            <img src="/assets/vangogh-portrait.png" alt="Van Gogh Portrait" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/vangogh-portrait.png')} alt="Van Gogh Portrait" className="cube-photo" draggable="false" />
           </div>
           <div className="cube-face cube-face--left cube-face--photo">
-            <img src="/assets/napoleon-rocking.png" alt="Napoleon Rocking Horse" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/napoleon-rocking.png')} alt="Napoleon Rocking Horse" className="cube-photo" draggable="false" />
           </div>
           <div className="cube-face cube-face--top cube-face--photo">
-            <img src="/assets/classical-coding.png" alt="Classical Coding" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/classical-coding.png')} alt="Classical Coding" className="cube-photo" draggable="false" />
           </div>
           <div className="cube-face cube-face--bottom cube-face--photo">
-            <img src="/assets/pc-coding.png" alt="PC Coding" className="cube-photo" draggable="false" />
+            <img src={assetUrl('assets/pc-coding.png')} alt="PC Coding" className="cube-photo" draggable="false" />
           </div>
         </div>
       </div>

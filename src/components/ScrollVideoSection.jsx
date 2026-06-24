@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import QRCode from './QRCode'
 import Signature from './Signature'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function ScrollVideoSection() {
   const slotRef = useRef(null)
@@ -263,7 +263,7 @@ export default function ScrollVideoSection() {
             <video
               id="scroll-video"
               ref={videoRef}
-              src="/assets/callback-scrub.mp4"
+              src={assetUrl('assets/callback-scrub.mp4')}
               muted
               playsInline
               preload="auto"

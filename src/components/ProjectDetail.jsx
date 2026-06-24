@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { assetUrl } from '../lib/assetUrl'
 
 // 与 WorkSection.jsx 中的 PROJECTS 保持同步
 const PROJECTS = [
@@ -8,7 +9,7 @@ const PROJECTS = [
     type: 'Brand system',
     title: 'Nova Studio 视觉系统',
     year: '2026',
-    img: '/assets/manuscript/brand-manuscript.png',
+    img: assetUrl('assets/manuscript/brand-manuscript.png'),
     alt: 'Nova Studio',
     overview: '为 Nova Studio 设计完整的视觉识别系统，涵盖标志、色彩、字体、图形语言及落地应用规范。',
     tags: ['品牌设计', '视觉系统', '排版'],
@@ -18,7 +19,7 @@ const PROJECTS = [
     type: 'Product interface',
     title: 'FlowDesk 数据看板',
     year: '2025',
-    img: '/assets/manuscript/interface-manuscript.png',
+    img: assetUrl('assets/manuscript/interface-manuscript.png'),
     alt: 'FlowDesk',
     overview: '为数据团队打造高密度信息展示界面，在保持视觉清晰度的同时提升数据洞察效率。',
     tags: ['UI 设计', '数据可视化', '产品设计'],
@@ -28,7 +29,7 @@ const PROJECTS = [
     type: 'Event identity',
     title: 'Orbit 2026 发布会',
     year: '2025',
-    img: '/assets/manuscript/event-manuscript.png',
+    img: assetUrl('assets/manuscript/event-manuscript.png'),
     alt: 'Orbit 2026',
     overview: '为年度科技发布会打造完整的活动视觉体系，包括主视觉、舞台设计、物料套件与数字延展。',
     tags: ['活动设计', '动态视觉', '品牌延展'],
@@ -38,7 +39,7 @@ const PROJECTS = [
     type: 'Visual archive',
     title: '视觉实验档案',
     year: 'Ongoing',
-    img: '/assets/manuscript/hero-manuscript.png',
+    img: assetUrl('assets/manuscript/hero-manuscript.png'),
     alt: '视觉实验档案',
     overview: '持续进行中的个人视觉实验集，探索排版、图形与数字媒介的边界与可能性。',
     tags: ['实验设计', '个人项目', '视觉探索'],
@@ -48,7 +49,7 @@ const PROJECTS = [
     type: 'Editorial web',
     title: 'Editorial Lab 网页视觉',
     year: '2024',
-    img: '/assets/manuscript/classical-coding.png',
+    img: assetUrl('assets/manuscript/classical-coding.png'),
     alt: 'Editorial Lab',
     overview: '将编辑设计语言带入 Web 端，探索长文阅读场景下的排版美学与交互节奏。',
     tags: ['网页设计', '编辑设计', '前端实现'],
@@ -58,7 +59,7 @@ const PROJECTS = [
     type: 'Campaign kit',
     title: 'Campaign Kit 活动套件',
     year: '2024',
-    img: '/assets/manuscript/brand-manuscript.png',
+    img: assetUrl('assets/manuscript/brand-manuscript.png'),
     alt: 'Campaign Kit',
     overview: '为多渠道营销活动设计统一的视觉套件，覆盖社交媒体、落地页、推送物料等场景。',
     tags: ['营销设计', '物料套件', '多渠道'],
@@ -68,7 +69,7 @@ const PROJECTS = [
     type: 'Design system',
     title: '组件系统与规范',
     year: '2023',
-    img: '/assets/manuscript/interface-manuscript.png',
+    img: assetUrl('assets/manuscript/interface-manuscript.png'),
     alt: 'Design System',
     overview: '从零搭建产品组件库与设计规范体系，推动设计与研发的高效协作与一致性交付。',
     tags: ['设计系统', '组件库', '规范化'],
