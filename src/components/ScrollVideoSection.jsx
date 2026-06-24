@@ -239,9 +239,6 @@ export default function ScrollVideoSection() {
     sticky.addEventListener('touchcancel', onTouchEnd)
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    // 更新提示文字为"按住播放"
-    const hintSpan = hint?.querySelector('span')
-    if (hintSpan) hintSpan.textContent = '按住播放'
 
     return () => {
       sticky.removeEventListener('contextmenu', onContextMenu)
@@ -293,7 +290,8 @@ export default function ScrollVideoSection() {
                 <rect x="5" y="2" width="14" height="20" rx="7" />
                 <path d="M12 6v4" />
               </svg>
-              <span>滚动控制播放</span>
+              <span className="hint-text-desktop">滚动控制播放</span>
+              <span className="hint-text-mobile">按住播放</span>
             </div>
 
             <div
@@ -307,7 +305,7 @@ export default function ScrollVideoSection() {
                 aria-label="联系我"
                 onClick={() => setIsModalOpen(true)}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/>
                   <path d="M16 8 2 22"/>
                   <path d="M17.5 15H9"/>
@@ -316,16 +314,31 @@ export default function ScrollVideoSection() {
               </button>
             </div>
 
-            {/* 重新播放：文字 */}
+            {/* 重新播放：与"按住播放"位置一致，图标+文字 */}
             <button className="video-replay-btn" ref={replayRef} aria-label="重新播放">
-              <span>再看一次</span>
+              <svg
+                className="hint-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>重新播放</span>
             </button>
 
             {/* 联系弹窗 */}
             {isModalOpen && (
               <div className="vc-modal-backdrop" onClick={() => setIsModalOpen(false)}>
                 <div className="vc-modal" onClick={(e) => e.stopPropagation()}>
-                  <button className="vc-modal-close" onPointerUp={() => setIsModalOpen(false)} aria-label="关闭">
+                  <button className="vc-modal-close" onClick={() => setIsModalOpen(false)} aria-label="关闭">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M18 6 6 18" />
                       <path d="m6 6 12 12" />
@@ -336,7 +349,7 @@ export default function ScrollVideoSection() {
                       <Signature
                         text="Thanks!"
                         fontSize={16}
-                        color="rgba(255, 246, 229, 0.8)"
+                        color="rgba(255, 246, 229, 0.9)"
                         inView={isModalOpen}
                         once={false}
                       />
@@ -368,7 +381,7 @@ export default function ScrollVideoSection() {
                             <span className="vc-modal-value">w.supersun@gmail.com</span>
                           </div>
                           <div className="vc-modal-item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1025 1024" fill="currentColor">
+                            <svg t="1782228918697" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor">
                               <path d="M1016.32 570.88c-30.72-110.08-112.64-179.2-240.64-207.36-28.16-5.12-40.96-12.8-46.08-38.4-2.56-20.48-15.36-38.4-25.6-53.76-69.12-110.08-179.2-168.96-320-176.64l0 0c-102.4 2.56-179.2 23.04-243.2 69.12-110.08 79.36-153.6 179.2-133.12 299.52 12.8 66.56 48.64 122.88 115.2 176.64 12.8 10.24 15.36 17.92 10.24 30.72-7.68 20.48-15.36 40.96-20.48 66.56-2.56 7.68 0 20.48 5.12 28.16 5.12 5.12 20.48 0 25.6 0C153.6 755.2 166.4 750.08 181.76 742.4c15.36-7.68 33.28-17.92 51.2-25.6 7.68-2.56 20.48-5.12 30.72-5.12 53.76 2.56 97.28 5.12 138.24 10.24 5.12 0 12.8 7.68 17.92 12.8 56.32 112.64 186.88 179.2 314.88 161.28 66.56-10.24 110.08 0 153.6 28.16 5.12 5.12 12.8 5.12 20.48 5.12 2.56 0 7.68 0 10.24 0l5.12 0 0-5.12c0-2.56 0-5.12 0-7.68 0-7.68 2.56-15.36 0-20.48-20.48-40.96-12.8-69.12 25.6-102.4C1013.76 732.16 1039.36 652.8 1016.32 570.88zM166.4 691.2c2.56-10.24 5.12-20.48 10.24-30.72 10.24-20.48 5.12-35.84-15.36-51.2-58.88-43.52-92.16-89.6-104.96-148.48-23.04-102.4 12.8-189.44 104.96-256 58.88-43.52 133.12-64 204.8-64 104.96 0 212.48 43.52 276.48 125.44 12.8 17.92 23.04 38.4 35.84 61.44 5.12 7.68 7.68 17.92 12.8 28.16-107.52 7.68-194.56 51.2-248.32 122.88-43.52 56.32-58.88 128-43.52 199.68-7.68 0-15.36 0-25.6 0-23.04 0-43.52 0-61.44-5.12C261.12 660.48 222.72 665.6 186.88 691.2c-5.12 2.56-10.24 5.12-17.92 7.68-2.56 0-2.56 2.56-5.12 2.56C163.84 698.88 166.4 693.76 166.4 691.2zM931.84 734.72c-17.92 23.04-35.84 40.96-51.2 53.76-23.04 17.92-28.16 35.84-17.92 61.44 2.56 2.56 2.56 7.68 2.56 10.24 0 2.56 0 2.56 0 5.12l0 0c-20.48-20.48-43.52-25.6-64-25.6-15.36 0-28.16 2.56-43.52 5.12-7.68 0-15.36 2.56-20.48 2.56-102.4 12.8-189.44-23.04-250.88-99.84-64-79.36-56.32-192 23.04-266.24 53.76-51.2 133.12-79.36 212.48-76.8 79.36 5.12 153.6 38.4 204.8 97.28C983.04 570.88 988.16 663.04 931.84 734.72z" />
                               <path d="M248.32 304.64m-43.52 0a1.7 1.7 0 1 0 87.04 0 1.7 1.7 0 1 0-87.04 0Z" />
                               <path d="M499.2 304.64m-43.52 0a1.7 1.7 0 1 0 87.04 0 1.7 1.7 0 1 0-87.04 0Z" />
