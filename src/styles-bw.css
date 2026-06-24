@@ -311,15 +311,15 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
 .nav-toggle span {
   display: block;
   width: 100%;
-  height: 2px;
-  min-height: 2px;
+  height: 1.6px;
+  min-height: 1.6px;
   background: currentColor; /* 继承父元素 color，和 theme-toggle 保持一致 */
   border-radius: 1px;
   transition: transform 220ms ease, opacity 220ms ease;
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+transform: translateY(5.6px) rotate(45deg);
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(2) {
@@ -327,7 +327,7 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
+transform: translateY(-5.6px) rotate(-45deg);
 }
 
 .nav-links a {
@@ -391,13 +391,14 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
 }
 
 .eyebrow {
-  margin: 0;
-  color: var(--ink);
-  font-family: "TheNightWatch", cursive;
-  font-size: var(--text-lg);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
+margin: 0;
+padding-bottom: 6px;
+color: var(--ink);
+font-family: "TheNightWatch", cursive;
+font-size: var(--text-lg);
+font-weight: 400;
+letter-spacing: 0.02em;
+text-transform: none;
 }
 
 h1,
@@ -945,7 +946,7 @@ h3 {
     left: clamp(18px, 4vw, 58px);
     right: clamp(18px, 4vw, 58px);
     height: 1px;
-    background: var(--hairline);
+    background: var(--rule);
   }
 
   .exp-right {
@@ -1285,6 +1286,12 @@ h3 {
     color: var(--ink-soft) !important;
   }
 
+  /* 移动端亮色模式视频模块下 logo 颜色与深色模式保持一致（100%不透明） */
+  html[data-theme="light"] .site-header.is-video .brand svg,
+  html[data-theme="light"] .site-header.is-video .brand-wordmark {
+    color: rgba(255, 246, 229, 1);
+  }
+
   /* 菜单展开时，header-actions 浮在 nav-links 之上，确保 toggle 可点击 */
   .site-header:has(.nav-links.is-open) .header-actions {
     position: relative;
@@ -1337,13 +1344,28 @@ h3 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 32px;
+    gap: 42px;
     background: var(--paper);
-    font-size: var(--m-text-xs);
+    font-size: var(--text-xs);
   }
 
   .nav-links.is-open {
     display: flex;
+  }
+
+  .nav-links a {
+    transition: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink-soft) !important;
+    border-bottom-color: transparent !important;
+  }
+
+  .nav-links a:active {
+    color: var(--ink-soft) !important;
+    transform: none !important;
   }
 
   /* 移动端：nav-links 里的 toggle 隐藏（无论菜单是否打开） */
@@ -1446,13 +1468,14 @@ h3 {
   }
 
 
-  /* ── Hero 文字 ── */
-  .eyebrow {
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    margin-top: 0;
-  }
+/* ── Hero 文字 ── */
+.eyebrow {
+font-size: 16px;
+font-weight: 700;
+letter-spacing: 0.1em;
+margin-top: 0;
+padding-bottom: 6px;
+}
 
   .hero h1 {
     font-size: 68px;
@@ -1507,9 +1530,9 @@ h3 {
     border-bottom: none;
   }
 
-  .exp-right--expanded .exp-item:nth-child(3) {
-    border-bottom: 1px solid var(--hairline);
-  }
+.exp-right--expanded .exp-item:nth-child(3) {
+border-bottom: 1px solid var(--rule);
+}
 
   /* 展开更多按钮：和 exp-item 一样的入场动效 */
   .exp-more-btn {
@@ -1525,26 +1548,27 @@ h3 {
   }
 
   /* 展开更多按钮：默认显示，展开后隐藏 */
-  .exp-more-btn {
-    display: block;
-    width: 100%;
-    margin-top: 20px;
-    padding: 14px 0;
-    background: transparent;
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    color: var(--ink-soft);
-    font-family: var(--sans);
-    font-size: var(--m-text-xs);
-    font-weight: 400;
-    letter-spacing: var(--m-tracking-label);
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 200ms, border-color 200ms;
-  }
+.exp-more-btn {
+display: block;
+width: 100%;
+margin-top: 20px;
+padding: 14px 0;
+background: transparent;
+border: 1px solid var(--hairline);
+border-radius: 999px;
+color: var(--ink-soft);
+font-family: var(--sans);
+font-size: 14px;
+font-weight: 400;
+letter-spacing: normal;
+text-transform: uppercase;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+transition: none;
+}
 
   .exp-more-btn:hover {
-    color: var(--ink);
+    color: var(--ink-soft);
     border-color: var(--hairline);
   }
 
@@ -1602,9 +1626,10 @@ h3 {
     min-width: 0;
   }
 
-  .project-card {
-    height: 360px;
-  }
+.project-card {
+height: 360px;
+padding: 12px;
+}
 
   .project-card h3 {
     font-size: var(--m-text-sm);
@@ -1738,22 +1763,32 @@ h3 {
   }
 
   .video-scroll-hint {
-    font-size: 16px !important;
-    letter-spacing: var(--m-tracking-wide);
+    font-size: 14px !important;
+    letter-spacing: normal !important;
+    gap: 6px !important;
   }
 
-  .vc-trigger-btn {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    padding: 12px 28px !important;
+  .video-scroll-hint .hint-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .video-contact {
+    padding-bottom: 100px !important;
+  }
+
+.vc-trigger-btn {
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+gap: 8px !important;
+padding: 12px 28px !important;
     border: 1px solid rgba(255, 246, 229, 0.3) !important;
     border-radius: 999px !important;
     background: transparent !important;
-    color: var(--ink-soft) !important;
-    font-size: var(--m-text-xs) !important;
-    letter-spacing: var(--m-tracking-label) !important;
+    color: rgba(255, 246, 229, 0.8) !important;
+    font-size: 16px !important;
+    letter-spacing: normal !important;
   }
 
   .vc-trigger-btn svg {
@@ -1761,12 +1796,33 @@ h3 {
     height: 18px !important;
   }
 
-  .vc-trigger-btn:active {
-    transform: scale(0.98) !important;
+  .vc-trigger-btn {
+    transition: none !important;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .vc-modal-backdrop {
-    padding: 16px !important;
+  .vc-trigger-btn:hover {
+    border-color: rgba(255, 246, 229, 0.3) !important;
+    background: transparent !important;
+    color: rgba(255, 246, 229, 0.8) !important;
+    transform: none !important;
+  }
+
+  .vc-trigger-btn:active {
+    transform: none !important;
+  }
+
+.vc-modal-backdrop {
+padding: 20px !important;
+}
+
+  .vc-modal-close {
+    transition: none !important;
+  }
+
+  .vc-modal-close:hover {
+    color: rgba(255, 246, 229, 0.5) !important;
+    background: transparent !important;
   }
 
   .vc-modal {
@@ -1774,20 +1830,33 @@ h3 {
     padding: 32px 24px 24px !important;
   }
 
-  .vc-modal-content {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
+.vc-modal-content {
+grid-template-columns: 1fr !important;
+gap: 80px !important;
+}
 
-  .vc-modal-qrcode-section .vc-qrcode-placeholder svg {
-    width: 60px !important;
-    height: 60px !important;
-  }
+.vc-modal-body {
+gap: 16px !important;
+}
 
-  .vc-modal-contact-section .vc-modal-item {
-    padding: 12px 0 !important;
-    gap: 12px !important;
-  }
+.vc-modal-qrcode-section .vc-qrcode-placeholder svg {
+width: 60px !important;
+height: 60px !important;
+}
+
+.vc-modal-qrcode .qr-code-placeholder {
+width: 110px !important;
+height: 110px !important;
+}
+
+.vc-modal-contact-section .vc-modal-item {
+padding: 6px 0 !important;
+gap: 10px !important;
+}
+
+.vc-modal-contact-section {
+gap: 4px !important;
+}
 
   .vc-modal-contact-section .vc-modal-icon {
     width: 32px !important;
@@ -1799,15 +1868,23 @@ h3 {
     height: 14px !important;
   }
 
-  .vc-modal-contact-section .vc-modal-value {
-    font-size: var(--m-text-sm) !important;
-  }
+.vc-modal-contact-section .vc-modal-value {
+font-size: var(--m-text-sm) !important;
+}
 
-  /* 重新播放按钮：移动端显示，flex 布局与按住播放一致 */
-  .video-replay-btn {
-    display: flex !important;
-    font-size: 16px !important;
-  }
+/* 重新播放按钮：移动端显示，flex 布局与按住播放一致 */
+.video-replay-btn {
+display: flex !important;
+font-size: 14px !important;
+letter-spacing: normal !important;
+gap: 6px !important;
+color: rgba(255, 246, 229, 0.4) !important;
+}
+
+.video-replay-btn .hint-icon {
+width: 20px !important;
+height: 20px !important;
+}
 }
 
 /* ── Card Stack Cover Effect ── */
@@ -2046,14 +2123,14 @@ html[data-theme="dark"] .stack-bg {
 
 /* ── 视频末尾联系方式覆盖层 ── */
 .video-contact {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  padding: 300px 24px 40px;
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 0;
+padding: 300px 24px 40px;
   /* 初始不可见，JS 根据视频进度驱动 opacity */
   opacity: 0;
   pointer-events: none;
@@ -2078,9 +2155,9 @@ html[data-theme="dark"] .stack-bg {
   background: transparent;
   color: rgba(255, 246, 229, 0.8);
   font-family: var(--sans);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: var(--text-base);
+  font-weight: 400;
+  letter-spacing: normal;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -2118,8 +2195,8 @@ html[data-theme="dark"] .stack-bg {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
   animation: vcModalFadeIn 0.3s ease;
   overflow: hidden;
 }
@@ -2137,10 +2214,9 @@ body.modal-open {
   position: relative;
   width: min(420px, calc(100vw - 48px));
   padding: 32px;
-  border: 1px solid rgba(255, 246, 229, 0.15);
-  border-radius: 12px;
-  background:
-    linear-gradient(145deg, rgba(45, 45, 45, 0.98) 0%, rgba(35, 35, 35, 0.98) 100%);
+  border: 1px solid rgba(255, 246, 229, 0.1);
+  border-radius: 20px;
+  background: rgba(1, 4, 6, 1);
   animation: vcModalSlideIn 0.35s ease;
 }
 
@@ -2157,21 +2233,24 @@ body.modal-open {
 
 /* 关闭按钮 */
 .vc-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: rgba(255, 246, 229, 0.5);
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
+position: absolute;
+top: 16px;
+right: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 32px;
+height: 32px;
+padding: 0;
+border: none;
+border-radius: 50%;
+background: transparent;
+color: rgba(255, 246, 229, 0.5);
+cursor: pointer;
+-webkit-touch-callout: none;
+-webkit-user-select: none;
+user-select: none;
+transition: color 0.2s ease, background 0.2s ease;
 }
 
 .vc-modal-close:hover {
@@ -2238,11 +2317,10 @@ body.modal-open {
 
 /* 右侧联系方式区域 */
 .vc-modal-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-self: end;
-  padding-bottom: 8px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+align-self: end;
 }
 
 /* 右侧联系方式区域 */
@@ -2269,7 +2347,7 @@ body.modal-open {
   width: 16px;
   height: 16px;
   stroke-width: 1.5;
-  color: rgba(255, 246, 229, 0.7);
+  color: rgba(255, 246, 229, 0.8);
   flex-shrink: 0;
 }
 
@@ -2278,7 +2356,7 @@ body.modal-open {
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 400;
-  color: rgba(255, 246, 229, 0.9);
+  color: rgba(255, 246, 229, 0.8);
   letter-spacing: 0.02em;
 }
 
@@ -2303,7 +2381,7 @@ body.modal-open {
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 246, 229, 1);
+  color: rgba(255, 246, 229, 0.8);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
