@@ -5,8 +5,7 @@
 /* ── 字体加载 ── */
 @font-face {
   font-family: "FanWunMing";
-  src: url("/fonts/FanWunMing-B.woff2") format("woff2"),
-       url("/fonts/FanWunMing-B.ttf") format("truetype");
+  src: url("/fonts/FanWunMing-B.woff2") format("woff2");
   font-weight: var(--font-weight-normal);
   font-style: normal;
   font-display: swap;
@@ -14,8 +13,7 @@
 
 @font-face {
   font-family: "FanWunMing";
-  src: url("/fonts/FanWunMing-M.woff2") format("woff2"),
-       url("/fonts/FanWunMing-M.ttf") format("truetype");
+  src: url("/fonts/FanWunMing-M.woff2") format("woff2");
   font-weight: var(--font-weight-normal);
   font-style: normal;
   font-display: swap;
@@ -23,8 +21,7 @@
 
 @font-face {
   font-family: "TheNightWatch";
-  src: url("/fonts/TheNightWatch.woff2") format("woff2"),
-       url("/fonts/TheNightWatch.ttf") format("truetype");
+  src: url("/fonts/TheNightWatch.woff2") format("woff2");
   font-weight: var(--font-weight-normal);
   font-style: normal;
   font-display: swap;
@@ -32,7 +29,7 @@
 
 @font-face {
   font-family: "ChironSungHK";
-  src: url("/fonts/ChironSungHK-R.ttf") format("truetype");
+  src: url("/fonts/ChironSungHK-R.woff2") format("woff2");
   font-weight: var(--font-weight-normal);
   font-style: normal;
   font-display: swap;
