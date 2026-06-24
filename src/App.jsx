@@ -4,10 +4,13 @@ import WorkSection from './components/WorkSection'
 import ExperienceSection from './components/ExperienceSection'
 import ScrollVideoSection from './components/ScrollVideoSection'
 import { useCardStack } from './hooks/useCardStack'
+import { useSectionSnap } from './hooks/useSectionSnap'
 
 export default function App() {
   // 卡片堆叠高度计算
   useCardStack()
+  // PC 端 hero ↔ work section snap 滚动
+  useSectionSnap()
 
   return (
     <>

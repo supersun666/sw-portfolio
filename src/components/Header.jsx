@@ -15,11 +15,32 @@ function LogoSvg() {
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isVideo, setIsVideo] = useState(false)
+  const [isTransparent, setIsTransparent] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
   const [logoHovered, setLogoHovered] = useState(false)
 
   useEffect(() => {
     let isVideoPinned = false
+
+    // 检测是否处于 hero 或 work 区域（导航透明，PC 和移动端均生效）
+    function checkTransparent() {
+      const workSection = document.querySelector('#work')
+      const heroSection = document.querySelector('.hero')
+      let inTransparentZone = false
+
+      if (heroSection) {
+        const rect = heroSection.getBoundingClientRect()
+        // hero 卡片的底部还在视口内：处于首页区域
+        if (rect.bottom > 0) inTransparentZone = true
+      }
+      if (!inTransparentZone && workSection) {
+        const rect = workSection.getBoundingClientRect()
+        // work section 吸顶且底部在视口内：处于作品集区域
+        if (rect.top <= 1 && rect.bottom > 0) inTransparentZone = true
+      }
+
+      setIsTransparent(inTransparentZone)
+    }
 
     function update() {
       const y = window.scrollY
@@ -46,6 +67,7 @@ export default function Header() {
     function onScrollFull() {
       update()
       checkVideo()
+      checkTransparent()
     }
 
     window.addEventListener('scroll', onScrollFull, { passive: true })
@@ -93,8 +115,9 @@ export default function Header() {
 
   const headerClass = [
     'site-header',
-    isScrolled ? 'is-scrolled' : '',
+    isScrolled && !isTransparent ? 'is-scrolled' : '',
     isVideo ? 'is-video' : '',
+    isTransparent ? 'is-transparent' : '',
   ].filter(Boolean).join(' ')
 
   return (
