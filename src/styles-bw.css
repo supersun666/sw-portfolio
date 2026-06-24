@@ -168,7 +168,7 @@ html[data-theme="light"] .site-header.is-video .nav-toggle {
   font-style: italic;
   letter-spacing: 0.03em;
   color: var(--ink);
-  line-height: var(--leading);
+  line-height: 1;
   transition: color 0.3s ease;
 }
 
